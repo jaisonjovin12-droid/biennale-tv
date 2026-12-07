@@ -395,7 +395,7 @@ TV_HTML = r"""<!DOCTYPE html>
 
     const iframe = document.createElement("iframe");
     iframe.allow = "camera;microphone;fullscreen;autoplay;";
-    iframe.src = `https://vdo.ninja/?view=${encodeURIComponent(PREFIX + "_cam_" + camId)}&solo&autoplay&cleanoutput&mute&vb=600`;
+    iframe.src = `https://vdo.ninja/?view=${encodeURIComponent(PREFIX + "_cam_" + camId)}&solo&autoplay&cleanoutput&mute&iframe.src = `https://vdo.ninja/?view=${encodeURIComponent(PREFIX + "_cam_" + camId)}&solo&autoplay&cleanoutput&mute&vb=4000&scale=100`;`;
 
     const badge = document.createElement("div");
     badge.className = "tile-badge";
