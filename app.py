@@ -1101,7 +1101,7 @@ def admin_page():
 
 
 @app.route("/cam/<cam_id>")
-def cam_redirect(cam_id):
+def return redirect(f"https://vdo.ninja/?push={STREAM_PREFIX}_cam_{cam_id}&quality=1&maxframerate=25&label={label}")(cam_id):
     if cam_id not in CAM_NAMES:
         return "Invalid camera ID (use main, 1, 2, 3, 4, or 5)", 404
     label = CAM_NAMES[cam_id].replace(" ", "_")
