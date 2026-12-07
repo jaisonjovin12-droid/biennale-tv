@@ -379,7 +379,7 @@ TV_HTML = r"""<!DOCTYPE html>
       const muteFlag = cfg.video_muted ? 1 : 0;
       const iframe = document.createElement("iframe");
       iframe.allow = "autoplay; fullscreen; encrypted-media";
-      iframe.src = `https://www.youtube.com/embed/${parsed.id}?autoplay=1&mute=${muteFlag}&controls=0&loop=1&playlist=${parsed.id}&rel=0&modestbranding=1&playsinline=1`;
+       `https://www.youtube.com/embed/${parsed.id}?autoplay=1&mute=${muteFlag}&controls=0&loop=1&playlist=${parsed.id}&rel=0&modestbranding=1&playsinline=1`;
       videoMount.appendChild(iframe);
     } else {
       const vid = document.createElement("video");
@@ -400,7 +400,7 @@ TV_HTML = r"""<!DOCTYPE html>
 
     const iframe = document.createElement("iframe");
     iframe.allow = "camera;microphone;fullscreen;autoplay;";
-    iframe.src = `https://vdo.ninja/?view=${encodeURIComponent(PREFIX + "_cam_" + camId)}&solo&autoplay&cleanoutput&mute&vb=2000&codec=h264&relay`;
+    iframe.src = `https://vdo.ninja/?view=${encodeURIComponent(PREFIX + "_cam_" + camId)}&solo&autoplay&mute`; `https://vdo.ninja/?view=${encodeURIComponent(PREFIX + "_cam_" + camId)}&solo&autoplay&cleanoutput&mute&vb=2000&codec=h264&relay`;
 
     const badge = document.createElement("div");
     badge.className = "tile-badge";
