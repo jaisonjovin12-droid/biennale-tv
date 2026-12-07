@@ -400,7 +400,7 @@ TV_HTML = r"""<!DOCTYPE html>
 
     const iframe = document.createElement("iframe");
     iframe.allow = "camera;microphone;fullscreen;autoplay;";
-    iframe.src = `https://vdo.ninja/?view=${encodeURIComponent(PREFIX + "_cam_" + camId)}&solo&autoplay&cleanoutput&mute&vb=2000&codec=h264&relay`; = `https://vdo.ninja/?view=${encodeURIComponent(PREFIX + "_cam_" + camId)}&solo&autoplay&cleanoutput&mute&vb=4000&scale=100`;
+    iframe.src = `https://vdo.ninja/?view=${encodeURIComponent(PREFIX + "_cam_" + camId)}&solo&autoplay&cleanoutput&mute&vb=2000&codec=h264&relay`;
 
     const badge = document.createElement("div");
     badge.className = "tile-badge";
@@ -1101,11 +1101,11 @@ def admin_page():
 
 
 @app.route("/cam/<cam_id>")
-def return redirect(f"https://vdo.ninja/?push={STREAM_PREFIX}_cam_{cam_id}&quality=1&maxframerate=25&label={label}")(cam_id):
+def cam_redirect(cam_id):
     if cam_id not in CAM_NAMES:
         return "Invalid camera ID (use main, 1, 2, 3, 4, or 5)", 404
     label = CAM_NAMES[cam_id].replace(" ", "_")
-    return redirect(f"https://vdo.ninja/?push={STREAM_PREFIX}_cam_{cam_id}&quality=0&maxframerate=30&label={label}")
+    return redirect(f"https://vdo.ninja/?push={STREAM_PREFIX}_cam_{cam_id}&quality=1&maxframerate=25&label={label}")
 
 
 @app.route("/media/<path:filename>")
